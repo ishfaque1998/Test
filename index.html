@@ -1,0 +1,503 @@
+
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffeaf2">
+<title>جنت | ایک احساس، ایک کہانی ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+ --pink:#f05c98;
+ --deep:#a72e64;
+ --soft:#fff1f6;
+ --ink:#71304e;
+ --gold:#d9a45f;
+}
+* {box-sizing:border-box;margin:0;padding:0}
+html {scroll-behavior:smooth}
+body {
+ font-family:'Noto Nastaliq Urdu','Amiri',serif;
+ background:linear-gradient(145deg,#fff9fc,#ffe3ed,#fff3f7);
+ color:var(--ink);
+ overflow-x:hidden;
+}
+button {font-family:inherit;cursor:pointer}
+#music {
+ position:fixed;left:12px;top:12px;z-index:20;
+ border:1px solid #f3b0ca;background:#fff;
+ color:var(--deep);border-radius:30px;
+ padding:9px 14px;font-size:12px;
+}
+#progress {
+ position:fixed;top:0;right:0;height:4px;
+ width:0;background:var(--pink);z-index:30;
+ transition:width .3s;
+}
+.page {
+ min-height:100svh;display:none;
+ justify-content:center;align-items:center;
+ padding:65px 16px 35px;
+ position:relative;
+}
+.page.active {display:flex;animation:appear .8s ease}
+@keyframes appear {
+ from {opacity:0;transform:translateY(18px)}
+ to {opacity:1;transform:none}
+}
+.card {
+ position:relative;z-index:2;
+ width:min(720px,100%);
+ padding:clamp(25px,6vw,52px);
+ text-align:center;
+ border:1px solid #fff;
+ border-radius:28px;
+ background:rgba(255,255,255,.79);
+ box-shadow:0 18px 65px #c44b7923;
+ backdrop-filter:blur(10px);
+}
+.eyebrow {font-size:13px;color:#c45c87;letter-spacing:1px}
+h1 {
+ font-size:clamp(37px,8vw,66px);
+ line-height:2;color:#b92e70;
+ margin:16px 0;
+}
+h2 {
+ font-size:clamp(24px,6vw,37px);
+ color:#b52f6b;line-height:2;
+ margin-bottom:15px;
+}
+p {
+ font-size:clamp(17px,3.5vw,21px);
+ line-height:2.5;margin:15px auto;
+}
+button.primary {
+ background:linear-gradient(120deg,#ff80ad,#d83d7c);
+ color:white;border:0;border-radius:40px;
+ padding:13px 27px;font-size:17px;
+ box-shadow:0 7px 22px #d83d7c40;
+ margin-top:20px;transition:.2s;
+}
+button.primary:active {transform:scale(.96)}
+.heart {color:#ee4b8d;display:inline-block;animation:beat 1.1s infinite}
+@keyframes beat {50%{transform:scale(1.24)}}
+.small {font-size:13px;color:#ae7290}
+.poem {
+ background:#fff1f6;border-right:4px solid #ed76a6;
+ padding:17px 14px;border-radius:14px;
+ line-height:2.5;margin:20px 0;font-size:19px;
+}
+.divider {color:#e3a1bb;margin:18px}
+.hidden {display:none!important}
+#letter {
+ min-height:210px;text-align:right;
+ background:#fff4f8;padding:22px;
+ border-radius:16px;line-height:2.7;font-size:18px;
+ white-space:pre-wrap;
+}
+.seal {
+ border:2px solid #e5a3bd;border-radius:50%;
+ width:85px;height:85px;display:grid;place-items:center;
+ margin:24px auto;background:#fff0f6;
+ font-size:35px;color:#cb4b80;
+ cursor:pointer;transition:.3s;
+}
+.seal:active {transform:scale(.9)}
+.stars {
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:16px;margin:25px auto;
+}
+.star {
+ border:1px solid #f3b4ce;border-radius:16px;
+ background:#fff6fa;color:#bd4779;
+ min-height:90px;font-size:31px;
+}
+.star small {display:block;font-size:12px}
+#duaText {min-height:100px}
+.flowers {
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:12px;margin:25px 0;
+}
+.flower {
+ background:#fff4f8;border:1px solid #f2b4cb;
+ border-radius:18px;padding:18px 5px;
+ color:#a72e64;font-size:36px;
+}
+.flower span {display:block;font-size:15px}
+.reasons {
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px;margin:22px 0;
+}
+.reason {
+ border:1px solid #f0b3ca;border-radius:16px;
+ background:#fff4f8;padding:18px 10px;
+ color:#9d3c68;font-size:16px;
+ min-height:90px;
+}
+.reason:last-child {grid-column:1/-1}
+.bigheart {
+ font-size:100px;display:inline-block;
+ cursor:pointer;animation:beat 1.1s infinite;
+ filter:drop-shadow(0 0 22px #fa82b4);
+}
+#heartMessage {min-height:85px}
+#proposalArea {
+ height:155px;position:relative;
+ direction:ltr;max-width:440px;margin:20px auto;
+}
+.choice {
+ min-width:115px;padding:13px 22px;
+ border-radius:40px;border:0;
+ font-family:Arial,sans-serif;font-size:17px;font-weight:bold;
+}
+#yes {background:#df4788;color:white}
+#no {background:white;color:#b42f6d;border:1px solid pink;touch-action:none;position:relative}
+#success h1 {animation:beat 1.1s infinite}
+.floating {
+ position:fixed;bottom:-30px;pointer-events:none;
+ z-index:10;animation:float 8s linear forwards;
+}
+@keyframes float {
+ to {transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+#confetti {
+ position:fixed;inset:0;pointer-events:none;z-index:15;
+}
+@media(max-width:430px) {
+ .card {padding:28px 17px}
+ .stars {gap:8px}
+ .star {min-height:80px}
+ .flower {font-size:29px}
+ .poem {font-size:17px}
+}
+@media(prefers-reduced-motion:reduce) {
+ *,*::before,*::after {animation-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+<button id="music" onclick="toggleMusic()">♫ موسیقی: بند</button>
+<canvas id="confetti"></canvas>
+
+<!-- CHAPTER 1 -->
+<section class="page active" id="ch1">
+<div class="card">
+ <div class="heart" style="font-size:48px">♥</div>
+ <div class="eyebrow">ایک خوبصورت احساس کی کہانی</div>
+ <h1>میری جنت</h1>
+ <p>کچھ لوگ زندگی میں آتے ہیں اور خاموشی سے دل میں ایک خوبصورت جگہ بنا لیتے ہیں۔</p>
+ <p>آج تمہارے لیے ایک چھوٹی سی دنیا بنائی ہے، جہاں ہر لفظ صرف تمہارے نام ہے۔</p>
+ <button class="primary" onclick="go(2)">میرا خط کھولو 💌</button>
+ <p class="small">ایک کہانی، سات خوبصورت احساسات</p>
+</div>
+</section>
+
+<!-- CHAPTER 2 -->
+<section class="page" id="ch2">
+<div class="card">
+ <div class="eyebrow">باب اول • ایک خط تمہارے نام</div>
+ <h2>ایک چھوٹا سا راز...</h2>
+ <p>اس لفافے میں چند الفاظ ہیں، جو شاید میں عام دنوں میں کہہ نہ پاؤں۔</p>
+ <div class="seal" onclick="openLetter()">💌</div>
+ <p class="small">لفافہ کھولنے کے لیے دل سے چھوؤ</p>
+ <div id="letter" class="hidden"></div>
+ <button class="primary hidden" id="letterNext" onclick="go(3)">آگے بڑھیں 🌙</button>
+</div>
+</section>
+
+<!-- CHAPTER 3 -->
+<section class="page" id="ch3">
+<div class="card">
+ <div class="eyebrow">باب دوم • آسمان بھر دعائیں</div>
+ <h2>تمہارے لیے چند دعائیں 🌙</h2>
+ <p>ہر ستارے میں ایک خوبصورت دعا چھپی ہے۔ اسے منتخب کرو۔</p>
+ <div class="stars">
+  <button class="star" onclick="dua(0)">✦<small>دعا ۱</small></button>
+  <button class="star" onclick="dua(1)">✧<small>دعا ۲</small></button>
+  <button class="star" onclick="dua(2)">★<small>دعا ۳</small></button>
+  <button class="star" onclick="dua(3)">✦<small>دعا ۴</small></button>
+  <button class="star" onclick="dua(4)">✧<small>دعا ۵</small></button>
+  <button class="star" onclick="dua(5)">★<small>دعا ۶</small></button>
+ </div>
+ <div class="poem" id="duaText">کسی ایک ستارے کو چھو کر اپنی دعا پڑھو۔ 🤍</div>
+ <button class="primary" onclick="go(4)">اگلا خوبصورت احساس 🌹</button>
+</div>
+</section>
+
+<!-- CHAPTER 4 -->
+<section class="page" id="ch4">
+<div class="card">
+ <div class="eyebrow">باب سوم • اپنا پھول منتخب کرو</div>
+ <h2>کون سا پھول تمہیں پسند ہے؟ 🌸</h2>
+ <p>ہر پھول کے ساتھ ایک الگ احساس جڑا ہے۔</p>
+ <div class="flowers">
+  <button class="flower" onclick="flower(0)">🌹<span>گلاب</span></button>
+  <button class="flower" onclick="flower(1)">🌷<span>ٹیولپ</span></button>
+  <button class="flower" onclick="flower(2)">🌻<span>سورج مکھی</span></button>
+ </div>
+ <div class="poem" id="flowerText">اپنا پسندیدہ پھول چنو۔ 💗</div>
+ <button class="primary" onclick="go(5)">ایک اور بات سنو ❤️</button>
+</div>
+</section>
+
+<!-- CHAPTER 5 -->
+<section class="page" id="ch5">
+<div class="card">
+ <div class="eyebrow">باب چہارم • تم کیوں خاص ہو؟</div>
+ <h2>پانچ چھوٹی چھوٹی باتیں 💗</h2>
+ <p>ہر کارڈ میں ایک وجہ ہے۔ ایک ایک کرکے کھولو۔</p>
+ <div class="reasons">
+  <button class="reason" onclick="reason(this,0)">؟<br>پہلی وجہ</button>
+  <button class="reason" onclick="reason(this,1)">؟<br>دوسری وجہ</button>
+  <button class="reason" onclick="reason(this,2)">؟<br>تیسری وجہ</button>
+  <button class="reason" onclick="reason(this,3)">؟<br>چوتھی وجہ</button>
+  <button class="reason" onclick="reason(this,4)">؟<br>پانچویں وجہ</button>
+ </div>
+ <button class="primary" onclick="go(6)">دل کی دھڑکن سنو 💓</button>
+</div>
+</section>
+
+<!-- CHAPTER 6 -->
+<section class="page" id="ch6">
+<div class="card">
+ <div class="eyebrow">باب پنجم • ایک دھڑکتا ہوا دل</div>
+ <h2>اس دل میں ایک پیغام ہے...</h2>
+ <p>اس دل کو چھو کر وہ بات سنو جو شاید لفظوں میں کہنا آسان نہیں۔</p>
+ <div class="bigheart" onclick="heartReveal()">❤️</div>
+ <div class="poem" id="heartMessage">یہاں چھپا پیغام تمہارا منتظر ہے...</div>
+ <button class="primary" onclick="go(7)">ایک خوبصورت آغاز ✨</button>
+</div>
+</section>
+
+<!-- CHAPTER 7 -->
+<section class="page" id="ch7">
+<div class="card">
+ <div class="eyebrow">باب ششم • ایک خوبصورت آغاز</div>
+ <h2>ہر خوبصورت کہانی...</h2>
+ <div class="poem">
+  ہر خوبصورت کہانی کا آغاز ایک احساس سے ہوتا ہے،
+  کچھ باتوں سے، کچھ مسکراہٹوں سے،
+  اور ایک دوسرے کو سمجھنے کی چھوٹی چھوٹی کوششوں سے۔
+ </div>
+ <p>نہ کوئی جلدی، نہ کوئی دباؤ... بس خلوص، احترام اور ایک دوسرے کو جاننے کا خوبصورت سفر۔</p>
+ <p>اور اب، جنت، تم سے ایک بات پوچھنی ہے۔ ❤️</p>
+ <button class="primary" onclick="go(8)">میرا آخری سوال 💗</button>
+</div>
+</section>
+
+<!-- FINAL PROPOSAL -->
+<section class="page" id="ch8">
+<div class="card" id="question">
+ <div class="heart" style="font-size:55px">♥</div>
+ <div class="eyebrow">آخری باب • صرف تمہارے نام</div>
+ <h1>جنت ❤️</h1>
+ <h2>کیا تم بھی میرے اس خوبصورت احساس کا حصہ بننا چاہو گی؟</h2>
+ <p>میں تمہیں مزید جاننا چاہتا ہوں، تمہاری باتیں سننا چاہتا ہوں، اور اس نئے احساس کو خوبصورتی سے سمجھنا چاہتا ہوں۔</p>
+ <div id="proposalArea">
+  <button class="choice" id="yes" onclick="celebrate()">ہاں ❤️</button>
+  <button class="choice" id="no">نہیں 🙈</button>
+ </div>
+ <p class="small">تمہاری مرضی اور تمہارا جواب میرے لیے قابلِ احترام ہے۔</p>
+</div>
+
+<div class="card hidden" id="success">
+ <div style="font-size:65px">💖🌸💖</div>
+ <h1>یہ لمحہ خاص ہے!</h1>
+ <h2>تمہاری ہاں نے مسکراہٹ دے دی۔</h2>
+ <p>جنت، امید ہے ہمارا یہ خوبصورت احساس ہمیشہ خلوص، عزت، سمجھ اور اچھی دعاؤں کے ساتھ آگے بڑھے۔</p>
+ <div style="font-size:48px">💕 🌹 💗</div>
+ <p>اللہ تمہیں ہمیشہ خوش رکھے۔ آمین 🤲</p>
+ <p class="small">ایک خوبصورت یاد، صرف تمہارے نام۔</p>
+</div>
+</section>
+
+<script>
+// Chapter navigation
+function go(n) {
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById('ch'+n).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+ document.getElementById('progress').style.width=(n/8*100)+'%';
+}
+
+// Secret letter typing effect
+const letterText =
+"جنت، کبھی کبھی کچھ لوگ ہماری زندگی میں بہت خاموشی سے ایک خاص مقام بنا لیتے ہیں۔ تم سے بات کرنا، تمہاری مسکراہٹ کا خیال آنا، اور تمہاری خوشی کی دعا کرنا اچھا لگتا ہے۔ میں نہیں جانتا اس احساس کو کیا نام دوں، بس اتنا جانتا ہوں کہ یہ میرے لیے بہت خوبصورت ہے۔ میں چاہتا ہوں کہ ہم ایک دوسرے کو سمجھیں، عزت دیں اور ہر بات خلوص سے کریں۔ یہ خط صرف چند لفظ نہیں، میرے دل کا ایک چھوٹا سا احساس ہے۔ ❤️";
+
+let letterOpened=false;
+function openLetter() {
+ if(letterOpened)return;
+ letterOpened=true;
+ const el=document.getElementById('letter');
+ el.classList.remove('hidden');
+ let i=0;
+ const timer=setInterval(()=>{
+  el.textContent+=letterText.charAt(i++);
+  if(i>=letterText.length){
+   clearInterval(timer);
+   document.getElementById('letterNext').classList.remove('hidden');
+  }
+ },55);
+}
+
+// Star duas: personal prayers, not presented as Quran or Hadith
+const duas=[
+"یا اللہ! جنت کے دل کو ہمیشہ سکون اور خوشیوں سے بھر دے۔ آمین 🤲",
+"اللہ تمہارے ہر اچھے خواب کو بہترین انداز میں پورا فرمائے۔",
+"یا رب! تمہیں ہر پریشانی سے محفوظ رکھ اور آسانیاں عطا فرما۔",
+"اللہ تمہارے علم، کردار اور زندگی میں برکت عطا فرمائے۔",
+"تمہاری مسکراہٹ ہمیشہ قائم رہے اور دل مطمئن رہے۔",
+"یا اللہ! ہمارے دلوں میں ہمیشہ خلوص، احترام اور خیر رکھ۔ آمین۔"
+];
+function dua(i){
+ document.getElementById('duaText').textContent=duas[i];
+}
+
+// Flower poems
+const flowers=[
+"گلاب کی طرح تمہاری مسکراہٹ بھی دل میں خوبصورت احساس جگاتی ہے۔ 🌹",
+"کچھ احساس ٹیولپ کی طرح نرم اور خوبصورت ہوتے ہیں، بالکل تمہاری باتوں کی طرح۔ 🌷",
+"تم سورج مکھی کی طرح ہمیشہ روشنی اور خوشی کی طرف دیکھتی رہو۔ 🌻"
+];
+function flower(i){
+ document.getElementById('flowerText').textContent=flowers[i];
+}
+
+// Five reasons
+const reasons=[
+"تمہاری مسکراہٹ دل کو اچھی لگتی ہے۔ ❤️",
+"تم سے بات کرنا اچھا محسوس ہوتا ہے۔",
+"تمہاری خوشی میرے لیے اہم ہے۔",
+"تمہاری اپنی ایک الگ پہچان ہے۔",
+"تم ایک خوبصورت احساس ہو، جنت۔"
+];
+function reason(el,i){
+ el.textContent=reasons[i];
+ el.style.background='#ffe4ef';
+}
+
+// Beating heart
+let heartCount=0;
+function heartReveal(){
+ heartCount++;
+ const messages=[
+ "کچھ باتیں دل میں رہ کر بھی بہت خوبصورت ہوتی ہیں۔ ❤️",
+ "تمہاری مسکراہٹ میرے دن کو بہتر بنا سکتی ہے۔",
+ "یہ ایک نیا احساس ہے، جسے میں خلوص سے سمجھنا چاہتا ہوں۔",
+ "تم خاص ہو، اور یہ بات میں دل سے کہتا ہوں۔ 💗"
+ ];
+ document.getElementById('heartMessage').textContent=
+ messages[(heartCount-1)%messages.length];
+}
+
+// Escaping NO button
+const no=document.getElementById('no');
+const area=document.getElementById('proposalArea');
+let noMoves=0;
+
+function escapeNo(){
+ const maxX=Math.max(0,area.clientWidth-no.offsetWidth);
+ const maxY=Math.max(0,area.clientHeight-no.offsetHeight);
+ no.style.position='absolute';
+ no.style.left=Math.random()*maxX+'px';
+ no.style.top=Math.random()*maxY+'px';
+ noMoves++;
+}
+no.addEventListener('pointerenter',escapeNo);
+no.addEventListener('pointerdown',e=>{
+ e.preventDefault();
+ escapeNo();
+});
+no.addEventListener('click',e=>{
+ e.preventDefault();
+ escapeNo();
+});
+
+// Celebration
+function celebrate(){
+ document.getElementById('question').classList.add('hidden');
+ document.getElementById('success').classList.remove('hidden');
+ go(8);
+ confettiBurst();
+}
+
+// Floating hearts
+function heartFloat(){
+ const el=document.createElement('span');
+ el.className='floating';
+ el.textContent=['♡','♥','🌸','💕'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';
+ el.style.fontSize=(15+Math.random()*20)+'px';
+ el.style.animationDuration=(6+Math.random()*6)+'s';
+ document.body.appendChild(el);
+ setTimeout(()=>el.remove(),13000);
+}
+setInterval(heartFloat,950);
+
+// Confetti canvas
+function confettiBurst(){
+ const canvas=document.getElementById('confetti');
+ const ctx=canvas.getContext('2d');
+ canvas.width=innerWidth;
+ canvas.height=innerHeight;
+ const bits=Array.from({length:130},()=>({
+  x:Math.random()*canvas.width,
+  y:-Math.random()*canvas.height,
+  s:3+Math.random()*5,
+  v:2+Math.random()*5,
+  a:Math.random()*6.28
+ }));
+ let frame=0;
+ function draw(){
+  ctx.clearRect(0,0,canvas.width,canvas.height);
+  bits.forEach(b=>{
+   b.y+=b.v;b.x+=Math.sin(b.a+=.03)*1.8;
+   ctx.fillStyle=['#ff7eae','#e7a5c0','#d9a45f','#fff'][frame%4];
+   ctx.fillRect(b.x,b.y,b.s,b.s*1.5);
+  });
+  if(++frame<180)requestAnimationFrame(draw);
+  else ctx.clearRect(0,0,canvas.width,canvas.height);
+ }
+ draw();
+}
+
+// Gentle original synthesized music
+let audio=null,musicTimer=null,musicOn=false,note=0;
+const melody=[261.63,329.63,392,349.23,293.66,349.23,392,329.63];
+
+function playNote(){
+ if(!audio||!musicOn)return;
+ const osc=audio.createOscillator();
+ const gain=audio.createGain();
+ osc.type='sine';
+ osc.frequency.value=melody[note++%melody.length];
+ gain.gain.setValueAtTime(.0001,audio.currentTime);
+ gain.gain.exponentialRampToValueAtTime(.018,audio.currentTime+.1);
+ gain.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+.8);
+ osc.connect(gain);gain.connect(audio.destination);
+ osc.start();osc.stop(audio.currentTime+.85);
+}
+
+async function toggleMusic(){
+ const btn=document.getElementById('music');
+ if(!musicOn){
+  audio=new(window.AudioContext||window.webkitAudioContext)();
+  await audio.resume();
+  musicOn=true;playNote();
+  musicTimer=setInterval(playNote,850);
+  btn.textContent='♫ موسیقی: جاری';
+ }else{
+  musicOn=false;clearInterval(musicTimer);
+  await audio.close();audio=null;
+  btn.textContent='♫ موسیقی: بند';
+ }
+}
+</script>
+</body>
+</html>
